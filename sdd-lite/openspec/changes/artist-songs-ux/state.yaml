@@ -8,8 +8,8 @@ complexity_assessment:
     backend field.
   confidence: high
   recorded_at: '2026-12-27T13:12:58Z'
-lifecycle_status: planning
-current_stage: sddl-design
+lifecycle_status: implementing
+current_stage: sddl-plan
 stages:
   sddl-deep-explorer:
     status: pending
@@ -33,7 +33,11 @@ stages:
     notes: design.md written; OQ-5 to OQ-8 resolved; phase validation pending, including
       OQ-9.
   sddl-plan:
-    status: pending
+    status: completed
+    started_at: '2026-12-27T14:21:44Z'
+    completed_at: '2026-12-27T14:21:44Z'
+    last_updated_at: '2026-12-27T14:21:44Z'
+    notes: plan.md written with three code stages; phase validation pending.
   sddl-executor:
     status: pending
   sddl-qa-review:
@@ -150,6 +154,50 @@ checkpoints:
     selected_option_id: approve
     responded_at: '2026-12-27T14:21:10Z'
   resolved_at: '2026-12-27T14:21:10Z'
+- id: cp-plan-validation
+  type: phase_validation
+  stage: sddl-plan
+  summary: 'plan.md written: S1 catalog logic and search hook, S2 artist page, S3
+    tab page breadcrumb and loading. Each code stage needs its own approval. Next
+    is sddl-executor for S1.'
+  question: Validate the plan and continue to stage approval for S1?
+  free_input_allowed: true
+  created_at: '2026-12-27T14:21:44Z'
+  options:
+  - id: approve
+    label: Approve and continue
+    description: Accept the plan and move to S1 stage approval.
+    recommended: true
+  - id: revise
+    label: Revise this phase
+    description: Update plan.md.
+  - id: stop
+    label: Stop
+    description: Leave the change at this point.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T14:36:17Z'
+  resolved_at: '2026-12-27T14:36:17Z'
+- id: cp-s1-approval
+  type: stage_approval
+  stage: sddl-executor
+  summary: Catalog logic, search text hook and Input ref type, with tests. Touches
+    code.
+  question: Approve execution stage S1?
+  free_input_allowed: true
+  created_at: '2026-12-27T14:36:17Z'
+  options:
+  - id: approve
+    label: Approve this stage
+    description: Run S1.
+    recommended: true
+  - id: pause
+    label: Pause
+    description: Do not touch code yet.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T14:36:17Z'
+  resolved_at: '2026-12-27T14:36:17Z'
 decisions:
 - id: dec-scope
   checkpoint_id: cp-scope-approval
@@ -222,6 +270,18 @@ decisions:
     separate change.'
   rationale: Explicit user approval.
   recorded_at: '2026-12-27T14:21:10Z'
+- id: dec-plan
+  checkpoint_id: cp-plan-validation
+  selected_option_id: approve
+  free_text: 'Plan approved: stages S1, S2, S3, each with its own approval.'
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T14:36:17Z'
+- id: dec-s1
+  checkpoint_id: cp-s1-approval
+  selected_option_id: approve
+  free_text: S1 approved for execution.
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T14:36:17Z'
 open_risks:
 - id: risk-slug-collision
   summary: Title, +N, count badge and breadcrumb song links can open another artist
@@ -247,7 +307,7 @@ open_risks:
   severity: low
 next_action:
   kind: run_stage
-  target: sddl-plan
-  summary: Approved; run sddl-plan.
+  target: sddl-executor
+  summary: Run S1.
 created_at: '2026-12-27T13:12:58Z'
-updated_at: '2026-12-27T14:21:10Z'
+updated_at: '2026-12-27T14:36:17Z'
