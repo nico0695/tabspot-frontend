@@ -1,0 +1,160 @@
+version: '0.1'
+change_name: artist-songs-ux
+objective: new-feature
+mode: lite
+complexity_assessment:
+  route: continue-lite
+  summary: Bounded frontend-only UX change on the artist and tab pages with an optional
+    backend field.
+  confidence: high
+  recorded_at: '2026-12-27T13:12:58Z'
+lifecycle_status: planning
+current_stage: sddl-proposal
+stages:
+  sddl-deep-explorer:
+    status: pending
+  sddl-proposal:
+    status: completed
+    started_at: '2026-12-27T13:12:58Z'
+    completed_at: '2026-12-27T13:12:58Z'
+    last_updated_at: '2026-12-27T13:12:58Z'
+    notes: 'proposal_status: ready; phase validation pending.'
+  sddl-spec:
+    status: pending
+  sddl-design:
+    status: pending
+  sddl-plan:
+    status: pending
+  sddl-executor:
+    status: pending
+  sddl-qa-review:
+    status: pending
+artifacts:
+  state: ./sdd-lite/openspec/changes/artist-songs-ux/state.yaml
+  proposal: ./sdd-lite/openspec/changes/artist-songs-ux/proposal.md
+  spec: ./sdd-lite/openspec/changes/artist-songs-ux/spec.md
+  design: ./sdd-lite/openspec/changes/artist-songs-ux/design.md
+  plan: ./sdd-lite/openspec/changes/artist-songs-ux/plan.md
+  execution_log: ./sdd-lite/openspec/changes/artist-songs-ux/execution-log.md
+  qa_report: ./sdd-lite/openspec/changes/artist-songs-ux/qa-report.md
+checkpoints:
+- id: cp-scope-approval
+  type: scope_change
+  stage: orchestrator
+  summary: Approved scope R1-R3 and decisions D1-D6 for the artist page UX change.
+  question: Approve this scope and these decisions?
+  free_input_allowed: true
+  created_at: '2026-12-27T13:12:58Z'
+  options:
+  - id: approve
+    label: Approve
+    description: Proceed with this scope.
+    recommended: true
+  - id: revise
+    label: Revise
+    description: Change the scope first.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27'
+  resolved_at: '2026-12-27T13:12:58Z'
+- id: cp-proposal-validation
+  type: phase_validation
+  stage: sddl-proposal
+  summary: 'proposal.md written and ready: direct tab access, client-side search,
+    tested pure logic. Next phase is sddl-spec.'
+  question: Validate the proposal and continue to sddl-spec?
+  free_input_allowed: true
+  created_at: '2026-12-27T13:12:58Z'
+  options:
+  - id: approve
+    label: Approve and continue
+    description: Run sddl-spec.
+    recommended: true
+  - id: revise
+    label: Revise this phase
+    description: Update proposal.md.
+  - id: stop
+    label: Stop
+    description: Leave the change at this point.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T13:23:23Z'
+  resolved_at: '2026-12-27T13:23:23Z'
+decisions:
+- id: dec-scope
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: 'R1-R3: direct tab access per song row, client-side search with ?q=,
+    pure tested logic; previewTabs is optional.'
+  rationale: Approved scope of the change.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d1
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: Tab page Back link becomes an Artist / Song breadcrumb without ?q=; browser
+    back restores the search.
+  rationale: Explicit context without carrying search state.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d2
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: Search shows at 10 or more songs; below that ?q= is ignored.
+  rationale: Short lists do not need search.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d3
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: Same type, different instrument shows the instrument; same type and instrument
+    are numbered.
+  rationale: Buttons must be distinguishable.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d4
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: Add loading.tsx to /tabs/[id].
+  rationale: Feedback on direct navigation to a tab.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d5
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: Without previewTabs show the N tabs badge linking to the song; count
+    0 shows No tabs yet.
+  rationale: Frontend can ship before the backend.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d6
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: While searching the heading reads Songs (3 of 48) and is announced to
+    screen readers.
+  rationale: Result count must be visible and accessible.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-proposal
+  checkpoint_id: cp-proposal-validation
+  selected_option_id: approve
+  free_text: 'Proposal approved. Numbering: 1 is the newest, following backend order.
+    Count mismatch: +N is never negative; when count > 0 and previewTabs is empty,
+    show the count badge. Tab page: keep the header with its artist link unchanged
+    and add the breadcrumb above it, replacing Back.'
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T13:23:23Z'
+open_risks:
+- id: risk-slug-collision
+  summary: Title and +N links can open another artist song with the same slug (backend
+    bug, out of scope).
+  severity: medium
+- id: risk-prefetch
+  summary: Up to 3 distinct prefetchable links per row on long lists.
+  severity: low
+- id: risk-touch-targets
+  summary: 56px touch areas versus the current compact look; Button primitive has
+    no link form and is at most 36px.
+  severity: low
+- id: risk-mobile-width
+  summary: Two long labels plus +N on narrow screens.
+  severity: low
+next_action:
+  kind: run_stage
+  target: sddl-spec
+  summary: Approved; run sddl-spec.
+created_at: '2026-12-27T13:12:58Z'
+updated_at: '2026-12-27T13:23:23Z'
