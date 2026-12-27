@@ -9,7 +9,7 @@ complexity_assessment:
   confidence: high
   recorded_at: '2026-12-27T13:12:58Z'
 lifecycle_status: planning
-current_stage: sddl-proposal
+current_stage: sddl-spec
 stages:
   sddl-deep-explorer:
     status: pending
@@ -20,7 +20,11 @@ stages:
     last_updated_at: '2026-12-27T13:12:58Z'
     notes: 'proposal_status: ready; phase validation pending.'
   sddl-spec:
-    status: pending
+    status: completed
+    started_at: '2026-12-27T13:24:14Z'
+    completed_at: '2026-12-27T13:24:56Z'
+    last_updated_at: '2026-12-27T13:24:56Z'
+    notes: spec.md written; phase validation pending, including OQ-1.
   sddl-design:
     status: pending
   sddl-plan:
@@ -80,6 +84,36 @@ checkpoints:
     selected_option_id: approve
     responded_at: '2026-12-27T13:23:23Z'
   resolved_at: '2026-12-27T13:23:23Z'
+- id: cp-spec-validation
+  type: phase_validation
+  stage: sddl-spec
+  summary: 'spec.md written: firm scope and acceptance criteria for tab access, search,
+    tab page, accessibility and quality gates. OQ-1 needs the user: adding loading.tsx
+    (D4) can make missing tabs answer HTTP 200 with noindex instead of 404. Next phase
+    is sddl-design.'
+  question: Validate the spec, accept the HTTP 200 with noindex behavior for missing
+    tabs (OQ-1), and continue to sddl-design?
+  free_input_allowed: true
+  created_at: '2026-12-27T13:24:56Z'
+  options:
+  - id: approve
+    label: Approve and continue
+    description: Accept the spec and the OQ-1 recommendation; run sddl-design.
+    recommended: true
+  - id: approve-keep-404
+    label: Approve, keep HTTP 404
+    description: Accept the spec but require a real 404 status for missing tabs; adds
+      scope.
+  - id: revise
+    label: Revise this phase
+    description: Update spec.md.
+  - id: stop
+    label: Stop
+    description: Leave the change at this point.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T13:34:23Z'
+  resolved_at: '2026-12-27T13:34:23Z'
 decisions:
 - id: dec-scope
   checkpoint_id: cp-scope-approval
@@ -137,10 +171,17 @@ decisions:
     and add the breadcrumb above it, replacing Back.'
   rationale: Explicit user approval.
   recorded_at: '2026-12-27T13:23:23Z'
+- id: dec-spec
+  checkpoint_id: cp-spec-validation
+  selected_option_id: approve
+  free_text: 'Spec approved. OQ-1 resolved: accept HTTP 200 with noindex for missing
+    tabs, consistent with artist and song pages.'
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T13:34:23Z'
 open_risks:
 - id: risk-slug-collision
-  summary: Title and +N links can open another artist song with the same slug (backend
-    bug, out of scope).
+  summary: Title, +N, count badge and breadcrumb song links can open another artist
+    song with the same slug (backend bug, out of scope).
   severity: medium
 - id: risk-prefetch
   summary: Up to 3 distinct prefetchable links per row on long lists.
@@ -152,9 +193,16 @@ open_risks:
 - id: risk-mobile-width
   summary: Two long labels plus +N on narrow screens.
   severity: low
+- id: risk-soft-404
+  summary: loading.tsx on /tabs/[id] can make missing tabs answer HTTP 200 with noindex
+    instead of 404 (OQ-1).
+  severity: low
+- id: risk-url-update-rate
+  summary: Browsers may throttle or reject very frequent history updates while typing.
+  severity: low
 next_action:
   kind: run_stage
-  target: sddl-spec
-  summary: Approved; run sddl-spec.
+  target: sddl-design
+  summary: Approved; run sddl-design.
 created_at: '2026-12-27T13:12:58Z'
-updated_at: '2026-12-27T13:23:23Z'
+updated_at: '2026-12-27T13:34:23Z'
