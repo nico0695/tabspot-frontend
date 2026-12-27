@@ -2,13 +2,13 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
 import { format } from 'date-fns';
 import { parseChordPro } from '@/features/tabs/parser/parser';
 import { ChordProRenderer } from '@/features/tabs/components/ChordProRenderer/ChordProRenderer';
 import { ActionBar } from '@/features/tabs/components/ActionBar/ActionBar';
 import { Badge } from '@/components/ui/Badge';
 import type { TabDetail } from '@/features/tabs/tabs.types';
+import { TabBreadcrumb } from './components/TabBreadcrumb';
 import styles from './page.module.css';
 
 const DIFFICULTY_LABELS: Record<string, string> = {
@@ -27,10 +27,7 @@ export function TabDetailClient({ tab }: TabDetailClientProps) {
 
   return (
     <div className={styles.page}>
-      <Link href={`/songs/${tab.song.slug}`} className={styles.backLink}>
-        <ArrowLeft size={20} />
-        Back
-      </Link>
+      <TabBreadcrumb artist={tab.song.artist} song={tab.song} />
 
       <div className={styles.header}>
         <h1 className={styles.title}>{tab.song.title}</h1>

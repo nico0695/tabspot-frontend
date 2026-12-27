@@ -7,19 +7,11 @@
   padding: var(--space-2);
 }
 
-.backLink {
-  display: inline-flex;
+.center {
+  display: flex;
+  justify-content: center;
   align-items: center;
-  gap: var(--space-1);
-  color: var(--text-2);
-  text-decoration: none;
-  font-size: var(--fs-sm);
-  min-height: 56px;
-  transition: color var(--t-base) var(--ease-out);
-}
-
-.backLink:hover {
-  color: var(--text);
+  min-height: 200px;
 }
 
 .header {

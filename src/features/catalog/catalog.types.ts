@@ -87,6 +87,23 @@ export interface ArtistSong {
   subtitle: string | null;
   releaseYear: number | null;
   publishedTabCount: number;
+  previewTabs?: ArtistSongPreviewTab[];
+}
+
+export interface ArtistSongPreviewTab {
+  id: string;
+  tabType: string;
+  instrument: string;
+}
+
+export interface TabLinkItem {
+  id: string;
+  label: string;
+}
+
+export interface SongTabSummary {
+  links: TabLinkItem[];
+  remaining: number;
 }
 
 export interface ListArtistsParams {
