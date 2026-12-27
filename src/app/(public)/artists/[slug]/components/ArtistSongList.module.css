@@ -1,0 +1,29 @@
+.search input {
+  min-height: 56px;
+  min-width: 0;
+}
+
+.search > div:focus-within {
+  outline: 2px solid var(--accent-ctrl);
+  outline-offset: 2px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+.noMatch .clearButton {
+  min-height: 56px;
+}

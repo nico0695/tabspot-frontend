@@ -44,10 +44,16 @@ next-env.d.ts
 
 CLAUDE.md
 AGENTS.md
-.claude
 .agents
 
-sdd-lite
+# Claude Code: only the generated sdd-lite files are versioned
+.claude/*
+!.claude/agents/
+.claude/agents/*
+!.claude/agents/sddl-*.md
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/sddl-*
 
 *-temp
 *-old

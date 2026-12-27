@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useId, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useState, useId, type InputHTMLAttributes, type ReactNode, type Ref } from 'react';
 import { Eye, EyeOff, Search } from 'lucide-react';
 import styles from './Input.module.css';
 
@@ -18,6 +18,7 @@ export interface InputProps extends Omit<
   hint?: string;
   icon?: ReactNode;
   className?: string;
+  ref?: Ref<HTMLInputElement>;
 }
 
 export function Input({

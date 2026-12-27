@@ -1,0 +1,458 @@
+version: '0.1'
+change_name: artist-songs-ux
+objective: new-feature
+mode: lite
+complexity_assessment:
+  route: continue-lite
+  summary: Bounded frontend-only UX change on the artist and tab pages with an optional
+    backend field.
+  confidence: high
+  recorded_at: '2026-12-27T13:12:58Z'
+lifecycle_status: completed
+current_stage: sddl-qa-review
+stages:
+  sddl-deep-explorer:
+    status: pending
+  sddl-proposal:
+    status: completed
+    started_at: '2026-12-27T13:12:58Z'
+    completed_at: '2026-12-27T13:12:58Z'
+    last_updated_at: '2026-12-27T13:12:58Z'
+    notes: 'proposal_status: ready; phase validation pending.'
+  sddl-spec:
+    status: completed
+    started_at: '2026-12-27T13:24:14Z'
+    completed_at: '2026-12-27T13:24:56Z'
+    last_updated_at: '2026-12-27T13:24:56Z'
+    notes: spec.md written; phase validation pending, including OQ-1.
+  sddl-design:
+    status: completed
+    started_at: '2026-12-27T13:35:00Z'
+    completed_at: '2026-12-27T13:44:03Z'
+    last_updated_at: '2026-12-27T13:44:03Z'
+    notes: design.md written; OQ-5 to OQ-8 resolved; phase validation pending, including
+      OQ-9.
+  sddl-plan:
+    status: completed
+    started_at: '2026-12-27T14:21:44Z'
+    completed_at: '2026-12-27T14:21:44Z'
+    last_updated_at: '2026-12-27T14:21:44Z'
+    notes: plan.md written with three code stages; phase validation pending.
+  sddl-executor:
+    status: completed
+    started_at: '2026-12-27T14:36:17Z'
+    completed_at: '2026-12-27T15:52:00Z'
+    last_updated_at: '2026-12-27T15:52:00Z'
+    notes: S1, S2 and S3 completed, checks passed; 4R review and final QA pending.
+  sddl-qa-review:
+    status: completed
+    started_at: '2026-12-27T17:23:08Z'
+    completed_at: '2026-12-27T17:35:00Z'
+    last_updated_at: '2026-12-27T17:35:00Z'
+    notes: 'Final QA: pass_with_warnings; final review decision pending.'
+artifacts:
+  state: ./sdd-lite/openspec/changes/artist-songs-ux/state.yaml
+  proposal: ./sdd-lite/openspec/changes/artist-songs-ux/proposal.md
+  spec: ./sdd-lite/openspec/changes/artist-songs-ux/spec.md
+  design: ./sdd-lite/openspec/changes/artist-songs-ux/design.md
+  plan: ./sdd-lite/openspec/changes/artist-songs-ux/plan.md
+  execution_log: ./sdd-lite/openspec/changes/artist-songs-ux/execution-log.md
+  qa_report: ./sdd-lite/openspec/changes/artist-songs-ux/qa-report.md
+  review_ledger: ./sdd-lite/openspec/changes/artist-songs-ux/review-ledger.md
+checkpoints:
+- id: cp-scope-approval
+  type: scope_change
+  stage: orchestrator
+  summary: Approved scope R1-R3 and decisions D1-D6 for the artist page UX change.
+  question: Approve this scope and these decisions?
+  free_input_allowed: true
+  created_at: '2026-12-27T13:12:58Z'
+  options:
+  - id: approve
+    label: Approve
+    description: Proceed with this scope.
+    recommended: true
+  - id: revise
+    label: Revise
+    description: Change the scope first.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27'
+  resolved_at: '2026-12-27T13:12:58Z'
+- id: cp-proposal-validation
+  type: phase_validation
+  stage: sddl-proposal
+  summary: 'proposal.md written and ready: direct tab access, client-side search,
+    tested pure logic. Next phase is sddl-spec.'
+  question: Validate the proposal and continue to sddl-spec?
+  free_input_allowed: true
+  created_at: '2026-12-27T13:12:58Z'
+  options:
+  - id: approve
+    label: Approve and continue
+    description: Run sddl-spec.
+    recommended: true
+  - id: revise
+    label: Revise this phase
+    description: Update proposal.md.
+  - id: stop
+    label: Stop
+    description: Leave the change at this point.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T13:23:23Z'
+  resolved_at: '2026-12-27T13:23:23Z'
+- id: cp-spec-validation
+  type: phase_validation
+  stage: sddl-spec
+  summary: 'spec.md written: firm scope and acceptance criteria for tab access, search,
+    tab page, accessibility and quality gates. OQ-1 needs the user: adding loading.tsx
+    (D4) can make missing tabs answer HTTP 200 with noindex instead of 404. Next phase
+    is sddl-design.'
+  question: Validate the spec, accept the HTTP 200 with noindex behavior for missing
+    tabs (OQ-1), and continue to sddl-design?
+  free_input_allowed: true
+  created_at: '2026-12-27T13:24:56Z'
+  options:
+  - id: approve
+    label: Approve and continue
+    description: Accept the spec and the OQ-1 recommendation; run sddl-design.
+    recommended: true
+  - id: approve-keep-404
+    label: Approve, keep HTTP 404
+    description: Accept the spec but require a real 404 status for missing tabs; adds
+      scope.
+  - id: revise
+    label: Revise this phase
+    description: Update spec.md.
+  - id: stop
+    label: Stop
+    description: Leave the change at this point.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T13:34:23Z'
+  resolved_at: '2026-12-27T13:34:23Z'
+- id: cp-design-validation
+  type: phase_validation
+  stage: sddl-design
+  summary: 'design.md written: pure catalog functions, compact pills in 56px link
+    areas, local search state mirrored to ?q= every 600ms at most, no prefetch on
+    row links, breadcrumb and loading state. OQ-9 needs the user: the logged-out navbar
+    already overflows below about 445px, so AC-A3 can only pass for page content.
+    Next phase is sddl-plan.'
+  question: Validate the design and its user-visible choices, accept that AC-A3 is
+    measured on page content with the navbar left for a separate change (OQ-9), and
+    continue to sddl-plan?
+  free_input_allowed: true
+  created_at: '2026-12-27T13:44:03Z'
+  options:
+  - id: approve
+    label: Approve and continue
+    description: Accept the design and the OQ-9 recommendation; run sddl-plan.
+    recommended: true
+  - id: approve-fix-navbar
+    label: Approve, fix navbar too
+    description: Accept the design and add the navbar overflow fix; adds scope.
+  - id: revise
+    label: Revise this phase
+    description: Update design.md.
+  - id: stop
+    label: Stop
+    description: Leave the change at this point.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T14:21:10Z'
+  resolved_at: '2026-12-27T14:21:10Z'
+- id: cp-plan-validation
+  type: phase_validation
+  stage: sddl-plan
+  summary: 'plan.md written: S1 catalog logic and search hook, S2 artist page, S3
+    tab page breadcrumb and loading. Each code stage needs its own approval. Next
+    is sddl-executor for S1.'
+  question: Validate the plan and continue to stage approval for S1?
+  free_input_allowed: true
+  created_at: '2026-12-27T14:21:44Z'
+  options:
+  - id: approve
+    label: Approve and continue
+    description: Accept the plan and move to S1 stage approval.
+    recommended: true
+  - id: revise
+    label: Revise this phase
+    description: Update plan.md.
+  - id: stop
+    label: Stop
+    description: Leave the change at this point.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T14:36:17Z'
+  resolved_at: '2026-12-27T14:36:17Z'
+- id: cp-s1-approval
+  type: stage_approval
+  stage: sddl-executor
+  summary: Catalog logic, search text hook and Input ref type, with tests. Touches
+    code.
+  question: Approve execution stage S1?
+  free_input_allowed: true
+  created_at: '2026-12-27T14:36:17Z'
+  options:
+  - id: approve
+    label: Approve this stage
+    description: Run S1.
+    recommended: true
+  - id: pause
+    label: Pause
+    description: Do not touch code yet.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T14:36:17Z'
+  resolved_at: '2026-12-27T14:36:17Z'
+- id: cp-s2-approval
+  type: stage_approval
+  stage: sddl-executor
+  summary: Artist page rows, search, CSS and component tests. Touches code. The 4R
+    review runs once after S3, before final QA.
+  question: Approve execution stage S2?
+  free_input_allowed: true
+  created_at: '2026-12-27T14:51:40Z'
+  options:
+  - id: approve
+    label: Approve this stage
+    description: Run S2.
+    recommended: true
+  - id: pause
+    label: Pause
+    description: Do not touch code yet.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T14:51:40Z'
+  resolved_at: '2026-12-27T14:51:40Z'
+- id: cp-s3-approval
+  type: stage_approval
+  stage: sddl-executor
+  summary: 'Tab page breadcrumb and loading state, plus two approved S2 adjustments:
+    pills get a 56px min width so they align on mobile, and one extra tab reads "+1
+    more tab". Touches code.'
+  question: Approve execution stage S3?
+  free_input_allowed: true
+  created_at: '2026-12-27T15:44:07Z'
+  options:
+  - id: approve
+    label: Approve this stage
+    description: Run S3.
+    recommended: true
+  - id: pause
+    label: Pause
+    description: Do not touch code yet.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T15:44:07Z'
+  resolved_at: '2026-12-27T15:44:07Z'
+- id: cp-review-offer
+  type: review_gate
+  stage: sddl-code-review
+  summary: Full 4R review of the S1-S3 diff, followed by final QA when there is no
+    severe finding.
+  question: Run the full review and, if clean, continue with final QA?
+  free_input_allowed: true
+  created_at: '2026-12-27T17:23:08Z'
+  options:
+  - id: run
+    label: Run review and QA
+    description: Four lenses, then final QA.
+    recommended: true
+  - id: skip
+    label: Skip review
+    description: Go straight to final QA.
+  response:
+    selected_option_id: run
+    responded_at: '2026-12-27T17:23:08Z'
+  resolved_at: '2026-12-27T17:23:08Z'
+- id: cp-final-review
+  type: final_review
+  stage: sddl-qa-review
+  summary: 'Final QA passed every acceptance criterion with one low warning: multi-line
+    song titles have no vertical padding (QA-1). Safari is untested.'
+  question: Fix QA-1 before committing, or accept the warning and close the change?
+  free_input_allowed: true
+  created_at: '2026-12-27T17:35:00Z'
+  options:
+  - id: fix
+    label: Fix the padding first
+    description: Small CSS change in the song row, then recheck.
+    recommended: true
+  - id: accept
+    label: Accept and close
+    description: Mark the change completed with QA-1 as is.
+  response:
+    selected_option_id: fix
+    responded_at: '2026-12-27T17:46:00Z'
+  resolved_at: '2026-12-27T17:46:00Z'
+decisions:
+- id: dec-scope
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: 'R1-R3: direct tab access per song row, client-side search with ?q=,
+    pure tested logic; previewTabs is optional.'
+  rationale: Approved scope of the change.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d1
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: Tab page Back link becomes an Artist / Song breadcrumb without ?q=; browser
+    back restores the search.
+  rationale: Explicit context without carrying search state.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d2
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: Search shows at 10 or more songs; below that ?q= is ignored.
+  rationale: Short lists do not need search.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d3
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: Same type, different instrument shows the instrument; same type and instrument
+    are numbered.
+  rationale: Buttons must be distinguishable.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d4
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: Add loading.tsx to /tabs/[id].
+  rationale: Feedback on direct navigation to a tab.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d5
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: Without previewTabs show the N tabs badge linking to the song; count
+    0 shows No tabs yet.
+  rationale: Frontend can ship before the backend.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-d6
+  checkpoint_id: cp-scope-approval
+  selected_option_id: approve
+  free_text: While searching the heading reads Songs (3 of 48) and is announced to
+    screen readers.
+  rationale: Result count must be visible and accessible.
+  recorded_at: '2026-12-27T13:12:58Z'
+- id: dec-proposal
+  checkpoint_id: cp-proposal-validation
+  selected_option_id: approve
+  free_text: 'Proposal approved. Numbering: 1 is the newest, following backend order.
+    Count mismatch: +N is never negative; when count > 0 and previewTabs is empty,
+    show the count badge. Tab page: keep the header with its artist link unchanged
+    and add the breadcrumb above it, replacing Back.'
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T13:23:23Z'
+- id: dec-spec
+  checkpoint_id: cp-spec-validation
+  selected_option_id: approve
+  free_text: 'Spec approved. OQ-1 resolved: accept HTTP 200 with noindex for missing
+    tabs, consistent with artist and song pages.'
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T13:34:23Z'
+- id: dec-design
+  checkpoint_id: cp-design-validation
+  selected_option_id: approve
+  free_text: 'Design approved, without a play icon on tab pills. OQ-9 resolved: AC-A3
+    is measured on page content (main); the existing navbar overflow is fixed in a
+    separate change.'
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T14:21:10Z'
+- id: dec-plan
+  checkpoint_id: cp-plan-validation
+  selected_option_id: approve
+  free_text: 'Plan approved: stages S1, S2, S3, each with its own approval.'
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T14:36:17Z'
+- id: dec-s1
+  checkpoint_id: cp-s1-approval
+  selected_option_id: approve
+  free_text: S1 approved for execution.
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T14:36:17Z'
+- id: dec-s2
+  checkpoint_id: cp-s2-approval
+  selected_option_id: approve
+  free_text: S2 approved for execution.
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T14:51:40Z'
+- id: dec-s3
+  checkpoint_id: cp-s3-approval
+  selected_option_id: approve
+  free_text: S3 approved for execution.
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T15:44:07Z'
+- id: dec-review
+  checkpoint_id: cp-review-offer
+  selected_option_id: run
+  free_text: Run the 4R review and continue to final QA if clean.
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T17:23:08Z'
+- id: dec-final-review
+  checkpoint_id: cp-final-review
+  selected_option_id: fix
+  free_text: Fix QA-1, commit, push and open the pull request.
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T17:46:00Z'
+open_risks:
+- id: risk-slug-collision
+  summary: Title, +N, count badge and breadcrumb song links can open another artist
+    song with the same slug (backend bug, out of scope).
+  severity: medium
+- id: risk-navbar-overflow
+  summary: Existing logged-out navbar overflows below about 445px on public pages;
+    AC-A3 cannot pass at page level without touching it (OQ-9).
+  severity: medium
+- id: risk-url-update-rate
+  summary: If a browser rejects a history update, Next itself fails and shows its
+    error page; mitigated by at most one timed sync per 600ms.
+  severity: low
+- id: risk-loading-delay
+  summary: Without prefetch, the loading screen appears after one server round trip;
+    the clicked label dims meanwhile.
+  severity: low
+- id: risk-mobile-row-height
+  summary: Song rows with tabs grow to about 113px on phones.
+  severity: low
+- id: risk-soft-404
+  summary: Missing tabs answer HTTP 200 with noindex (accepted in dec-spec).
+  severity: low
+- id: risk-header-long-name
+  summary: Existing tab header artist link overflows the page content at 320px for
+    a long unbroken name; the header is out of scope.
+  severity: low
+- id: risk-tab-line-overflow
+  summary: Existing score styles let a long tab line overflow the page content at
+    320px; not changed here.
+  severity: low
+- id: risk-safari-untested
+  summary: Safari and real devices are untested; a rejected history update would show
+    the Next error page.
+  severity: low
+next_action:
+  kind: complete
+  target: change
+  summary: Commit, push and open the pull request.
+created_at: '2026-12-27T13:12:58Z'
+updated_at: '2026-12-27T17:46:00Z'
+review_summary:
+  mode: 4r
+  verdict: pass
+  round: 0
+  counts:
+    confirmed: 0
+    suspect: 0
+    escalated: 0
+    info: 0
+  summary: 'Full 4R review of the S1-S3 diff: no findings.'
+  reported_at: '2026-12-27T17:23:08Z'
+  ledger_path: ./sdd-lite/openspec/changes/artist-songs-ux/review-ledger.md
+qa_summary:
+  mode: final
+  verdict: pass
+  summary: All acceptance criteria and quality commands pass. QA-1 fixed and rechecked;
+    Safari untested.
+  reported_at: '2026-12-27T17:46:00Z'
+  report_path: ./sdd-lite/openspec/changes/artist-songs-ux/qa-report.md

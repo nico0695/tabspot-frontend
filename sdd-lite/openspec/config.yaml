@@ -1,0 +1,138 @@
+version: '0.1'
+project:
+  name: tabspot-frontend
+  slug: tabspot-frontend
+  root: .
+  package_root: sdd-lite
+  runtime_root: ./sdd-lite
+  stack:
+    languages:
+    - typescript
+    - css
+    frameworks:
+    - nextjs
+    - react
+    runtime: node
+    package_manager: pnpm
+paths:
+  runtime_root: ./sdd-lite
+  project_context_path: ./sdd-lite/project-context.md
+  skill_catalog_path: ./sdd-lite/skill-catalog.md
+  artifact_root: ./sdd-lite/openspec
+  config_path: ./sdd-lite/openspec/config.yaml
+  changes_root: ./sdd-lite/openspec/changes
+  reviews_root: ./sdd-lite/openspec/reviews
+  archive_root: ./sdd-lite/openspec/archive
+  delivery_root: ./sdd-lite/openspec/delivery
+delivery:
+  base_branch: main
+  pr_suggest_min_commits: 3
+quality_commands:
+  install:
+  - pnpm install --frozen-lockfile
+  test:
+  - pnpm test
+  build:
+  - pnpm build
+  lint:
+  - pnpm lint
+  typecheck:
+  - pnpm exec tsc --noEmit
+  format:
+  - pnpm format:check
+  dev:
+  - pnpm dev
+bootstrap:
+  status: created
+  strategy: shallow-high-signal
+  generated_at: '2026-12-27T13:07:06Z'
+  generated_by: sddl-init
+  last_validated_at: '2026-12-27T13:07:06Z'
+  refresh_recommended: false
+  refresh_reason_codes: []
+  observed_files:
+    manifests:
+    - package.json
+    lockfiles:
+    - pnpm-lock.yaml
+    docs:
+    - README.md
+    - CLAUDE.md
+    - AGENTS.md
+    - docs/project-structure.md
+    - docs/contributing.md
+    - docs/design-system.md
+    - docs/architecture.md
+    - docs/data-layer.md
+    tool_configs:
+    - tsconfig.json
+    - eslint.config.mjs
+    - .prettierrc
+    - vitest.config.mts
+    - next.config.ts
+  observed_paths:
+    source_roots:
+    - src
+    test_roots:
+    - src
+    config_roots:
+    - .
+conventions:
+  persisted_language: en
+  persisted_artifacts_english_only: true
+  chat_language: es
+  chat_language_source: user_confirmed
+  asks_only_when_material: true
+  skill_catalog_generation: internal_helper
+ai_setups:
+  detected:
+  - claude_code
+  - agents
+  configured:
+  - claude_code
+  skills_installed:
+  - target: .claude/skills
+    method: symlink
+    installed_at: '2026-12-27T13:07:06Z'
+    skills:
+    - sddl-proposal
+    - sddl-spec
+    - sddl-design
+    - sddl-plan
+    - sddl-executor
+    - sddl-code-review
+    - sddl-judgment-day
+    - sddl-deep-explorer
+    - sddl-qa-review
+    - sddl-delivery
+    - sddl-archive
+  - target: .claude/skills
+    method: copy
+    installed_at: '2026-12-27T13:07:06Z'
+    skills:
+    - sddl-init
+  wrappers_injected:
+  - ai: claude_code
+    target_file: CLAUDE.md
+    injected_at: '2026-12-27T13:07:06Z'
+  - ai: agents
+    target_file: AGENTS.md
+    injected_at: '2026-12-27T13:07:06Z'
+  agents_installed:
+  - target: .claude/agents
+    method: copy
+    installed_at: '2026-12-27T13:07:06Z'
+    profiles:
+    - sddl-light
+    - sddl-framer
+    - sddl-explorer
+    - sddl-architect
+    - sddl-sequencer
+    - sddl-executor
+    - sddl-reviewer
+    - sddl-qa
+metadata:
+  bootstrap_version: stage-1
+  package_mode: lite
+  planner_terminal_skill: sddl-plan
+  final_closure_skill: sddl-qa-review
