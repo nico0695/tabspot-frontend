@@ -77,7 +77,7 @@ Route components follow the flat `{route}/components/` convention, without barre
 
 ### Accessibility
 
-- Names: `{label}, {title}`; `+{N} more tabs, {title}`; `{N} tabs, {title}`; input `Search songs`; button `Clear search`.
+- Names: `{label}, {title}`; `+1 more tab, {title}` when N is 1, `+{N} more tabs, {title}` otherwise; `{N} tabs, {title}`; input `Search songs`; button `Clear search`.
 - Live region: a persistent visually hidden `role="status"`, only when search is enabled: `3 of 48 songs`, `No songs match your search`, `Showing all 48 songs`. Its text goes through `useDebounce` (500ms) to avoid one announcement per key.
 - Breadcrumb: `<nav aria-label="Breadcrumb"><ol>`, `/` separators with `aria-hidden`, no `aria-current`.
 
