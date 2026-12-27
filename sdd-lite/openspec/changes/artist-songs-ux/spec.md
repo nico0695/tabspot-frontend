@@ -98,7 +98,7 @@
 |---|---|---|---|
 | AC-A1 | Title, tab, `+N`, badge, breadcrumb and clear links or buttons, and the search input, have touch areas of at least 56x56px that do not overlap. | Browser: measured boxes | must |
 | AC-A2 | All are reachable by keyboard in visual order, with a visible focus outline (2px `--accent-ctrl`, 2px offset) that is not clipped. | Browser | must |
-| AC-A3 | On mobile the tab actions sit on a line below the title and may wrap further. No horizontal overflow at 320px with two long labels, `+N` and long titles or names; labels are not truncated. | Browser at 320px | must |
+| AC-A3 | On mobile the tab actions sit on a line below the title and may wrap further. No horizontal overflow of the page content (`main`) at 320px with two long labels, `+N` and long titles or names; labels are not truncated. | Browser at 320px | must |
 | AC-A4 | The search input has the accessible name `Search songs`. | Component | must |
 | AC-A5 | Styling uses CSS Modules and existing tokens only and works in dark and light themes; public copy is English. | Review, browser | must |
 

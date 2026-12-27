@@ -9,7 +9,7 @@ complexity_assessment:
   confidence: high
   recorded_at: '2026-12-27T13:12:58Z'
 lifecycle_status: planning
-current_stage: sddl-spec
+current_stage: sddl-design
 stages:
   sddl-deep-explorer:
     status: pending
@@ -26,7 +26,12 @@ stages:
     last_updated_at: '2026-12-27T13:24:56Z'
     notes: spec.md written; phase validation pending, including OQ-1.
   sddl-design:
-    status: pending
+    status: completed
+    started_at: '2026-12-27T13:35:00Z'
+    completed_at: '2026-12-27T13:44:03Z'
+    last_updated_at: '2026-12-27T13:44:03Z'
+    notes: design.md written; OQ-5 to OQ-8 resolved; phase validation pending, including
+      OQ-9.
   sddl-plan:
     status: pending
   sddl-executor:
@@ -114,6 +119,37 @@ checkpoints:
     selected_option_id: approve
     responded_at: '2026-12-27T13:34:23Z'
   resolved_at: '2026-12-27T13:34:23Z'
+- id: cp-design-validation
+  type: phase_validation
+  stage: sddl-design
+  summary: 'design.md written: pure catalog functions, compact pills in 56px link
+    areas, local search state mirrored to ?q= every 600ms at most, no prefetch on
+    row links, breadcrumb and loading state. OQ-9 needs the user: the logged-out navbar
+    already overflows below about 445px, so AC-A3 can only pass for page content.
+    Next phase is sddl-plan.'
+  question: Validate the design and its user-visible choices, accept that AC-A3 is
+    measured on page content with the navbar left for a separate change (OQ-9), and
+    continue to sddl-plan?
+  free_input_allowed: true
+  created_at: '2026-12-27T13:44:03Z'
+  options:
+  - id: approve
+    label: Approve and continue
+    description: Accept the design and the OQ-9 recommendation; run sddl-plan.
+    recommended: true
+  - id: approve-fix-navbar
+    label: Approve, fix navbar too
+    description: Accept the design and add the navbar overflow fix; adds scope.
+  - id: revise
+    label: Revise this phase
+    description: Update design.md.
+  - id: stop
+    label: Stop
+    description: Leave the change at this point.
+  response:
+    selected_option_id: approve
+    responded_at: '2026-12-27T14:21:10Z'
+  resolved_at: '2026-12-27T14:21:10Z'
 decisions:
 - id: dec-scope
   checkpoint_id: cp-scope-approval
@@ -178,31 +214,40 @@ decisions:
     tabs, consistent with artist and song pages.'
   rationale: Explicit user approval.
   recorded_at: '2026-12-27T13:34:23Z'
+- id: dec-design
+  checkpoint_id: cp-design-validation
+  selected_option_id: approve
+  free_text: 'Design approved, without a play icon on tab pills. OQ-9 resolved: AC-A3
+    is measured on page content (main); the existing navbar overflow is fixed in a
+    separate change.'
+  rationale: Explicit user approval.
+  recorded_at: '2026-12-27T14:21:10Z'
 open_risks:
 - id: risk-slug-collision
   summary: Title, +N, count badge and breadcrumb song links can open another artist
     song with the same slug (backend bug, out of scope).
   severity: medium
-- id: risk-prefetch
-  summary: Up to 3 distinct prefetchable links per row on long lists.
+- id: risk-navbar-overflow
+  summary: Existing logged-out navbar overflows below about 445px on public pages;
+    AC-A3 cannot pass at page level without touching it (OQ-9).
+  severity: medium
+- id: risk-url-update-rate
+  summary: If a browser rejects a history update, Next itself fails and shows its
+    error page; mitigated by at most one timed sync per 600ms.
   severity: low
-- id: risk-touch-targets
-  summary: 56px touch areas versus the current compact look; Button primitive has
-    no link form and is at most 36px.
+- id: risk-loading-delay
+  summary: Without prefetch, the loading screen appears after one server round trip;
+    the clicked label dims meanwhile.
   severity: low
-- id: risk-mobile-width
-  summary: Two long labels plus +N on narrow screens.
+- id: risk-mobile-row-height
+  summary: Song rows with tabs grow to about 113px on phones.
   severity: low
 - id: risk-soft-404
-  summary: loading.tsx on /tabs/[id] can make missing tabs answer HTTP 200 with noindex
-    instead of 404 (OQ-1).
-  severity: low
-- id: risk-url-update-rate
-  summary: Browsers may throttle or reject very frequent history updates while typing.
+  summary: Missing tabs answer HTTP 200 with noindex (accepted in dec-spec).
   severity: low
 next_action:
   kind: run_stage
-  target: sddl-design
-  summary: Approved; run sddl-design.
+  target: sddl-plan
+  summary: Approved; run sddl-plan.
 created_at: '2026-12-27T13:12:58Z'
-updated_at: '2026-12-27T13:34:23Z'
+updated_at: '2026-12-27T14:21:10Z'
